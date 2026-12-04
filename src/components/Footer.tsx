@@ -1,8 +1,23 @@
-import { Instagram, MessageCircle, Mail, Facebook, Linkedin, Phone } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Instagram, MessageCircle, Mail, Facebook, Linkedin, Phone, ArrowUp } from "lucide-react";
 import logo from "@/assets/growthlio-ds-logo.png";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 500);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
@@ -12,7 +27,8 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-secondary text-white py-12">
+    <>
+      <footer className="bg-secondary text-white py-12">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-8">
           {/* Brand Column */}
@@ -68,14 +84,6 @@ const Footer = () => {
               </li>
               <li>
                 <button
-                  onClick={() => scrollToSection("#team")}
-                  className="text-white/80 hover:text-white transition-colors text-sm"
-                >
-                  Team
-                </button>
-              </li>
-              <li>
-                <button
                   onClick={() => scrollToSection("#contact")}
                   className="text-white/80 hover:text-white transition-colors text-sm"
                 >
@@ -99,7 +107,7 @@ const Footer = () => {
                 <Instagram className="h-5 w-5" />
               </a>
               <a
-                href="https://wa.me/919363744719"
+                href="https://wa.me/918883111773"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/30"
@@ -132,19 +140,19 @@ const Footer = () => {
               <div className="flex items-center gap-3 text-white/80 hover:text-white transition-all duration-300 group">
                 <Mail className="h-5 w-5 text-white/70 group-hover:text-white transition-all duration-300" />
                 <a
-                  href="mailto:contact@growthlio.in"
+                  href="mailto:growthlio.team@gmail.com"
                   className="text-sm underline-offset-4 group-hover:underline transition-all duration-300"
                 >
-                  contact@growthlio.in
+                  growthlio.team@gmail.com
                 </a>
               </div>
               <div className="flex items-center gap-3 text-white/80 hover:text-white transition-all duration-300 group">
                 <Phone className="h-5 w-5 text-white/70 group-hover:text-white transition-all duration-300" />
                 <a
-                  href="tel:+919363744719"
+                  href="tel:+918883111773"
                   className="text-sm underline-offset-4 group-hover:underline transition-all duration-300"
                 >
-                  +91 9363744719
+                  +91 8883111773
                 </a>
               </div>
             </div>
@@ -159,6 +167,18 @@ const Footer = () => {
         </div>
       </div>
     </footer>
+
+    {/* Scroll to Top Button */}
+    {showScrollTop && (
+      <button
+        onClick={scrollToTop}
+        className="fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full bg-primary text-white shadow-lg hover:bg-primary-dark transition-all hover:scale-110 animate-fade-in"
+        aria-label="Scroll to top"
+      >
+        <ArrowUp className="h-6 w-6 mx-auto" />
+      </button>
+    )}
+    </>
   );
 };
 

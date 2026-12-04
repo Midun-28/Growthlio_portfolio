@@ -45,7 +45,7 @@ const Hero = () => {
             <Button
               size="lg"
               className="bg-white text-secondary hover:bg-white/90 font-semibold px-8 py-6 text-lg group"
-              onClick={() => window.open("https://wa.me/919600818538?text=Hi!%20I%20want%20to%20know%20more%20about%20Growthlio%20Branding", "_blank")}
+              onClick={() => window.open("https://wa.me/918883111773?text=Hi!%20I%20want%20to%20know%20more%20about%20Growthlio%20Branding", "_blank")}
             >
               <MessageCircle className="mr-2 h-5 w-5" />
               Chat on WhatsApp
